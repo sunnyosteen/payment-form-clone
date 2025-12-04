@@ -25,6 +25,9 @@
     }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
+
+
+
 </head>
 
 <body>
@@ -52,11 +55,19 @@
     class="w-full max-w-2xl mb-6 bg-white/60 dark:bg-white/10 backdrop-blur rounded-lg border border-gray-200/80 dark:border-white/10 p-5 shadow-sm">
     <h2 class="text-xl font-semibold mb-4">Configure Payment Form</h2>
     <form id="config-form" class="space-y-4">
-      <div>
+      <!-- <div>
         <label for="cfg-domain" class="block text-sm font-medium mb-1">Domain Name</label>
         <input id="cfg-domain" name="domain" type="text" placeholder=""
           class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
+      </div> -->
+
+      <div>
+  <label for="cfg-domain" class="block text-sm font-medium mb-1">Domain Name</label>
+  <input id="cfg-domain" name="domain" type="text" placeholder=""
+    class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+  <div id="domain-result" class="mt-2 text-sm text-gray-700"></div>
+</div>
+
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -101,9 +112,152 @@
       </div>
     </form>
   </div>
-  <payment-form></payment-form>
+  <!-- <payment-form></payment-form> -->
+<payment-form
+  api="http://localhost:3000"
+  domain="prefilled.com"
+  currency="USD">
+</payment-form>
+
   <script type="module" src="./dist/main.js"></script>
   <script defer>
+(function () {
+  function currentThemeFromSystem() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
+  function applyConfig(e) {
+    e && e.preventDefault();
+
+    const form = document.getElementById('config-form');
+    const domain = (form.domain.value || '').trim() || "test.io";
+    const currency = (form.currency.value || 'USD').toUpperCase();
+    const themeSel = form.theme.value || 'system-default';
+
+    // Parse customer JSON
+    let customer = {};
+    const err = document.getElementById('cfg-customer-error');
+    err.classList.add('hidden');
+
+    const customerRaw = form.customer.value.trim();
+    if (customerRaw) {
+      try {
+        const parsed = JSON.parse(customerRaw);
+        if (parsed && typeof parsed === 'object') {
+          customer = parsed;
+        }
+      } catch (ex) {
+        err.classList.remove('hidden');
+        return;
+      }
+    }
+
+    // Create a brand-new payment-form instance
+    const existing = document.querySelector('payment-form');
+    const replacement = document.createElement('payment-form');
+
+    // 🔥 IMPORTANT: Always include the API URL
+    replacement.setAttribute('api', 'http://localhost:3000');
+
+    // Required attributes
+    replacement.setAttribute('domain', domain);
+    replacement.setAttribute('currency', currency);
+
+    // Optional customer attributes
+    if (customer.name) replacement.setAttribute('name', customer.name);
+    if (customer.email) replacement.setAttribute('email', customer.email);
+    if (customer.phone) replacement.setAttribute('phone', customer.phone);
+
+    // Theme attribute
+    replacement.setAttribute('theme', themeSel);
+
+    // Swap old with new so the component reinitializes
+    if (existing && existing.parentNode) {
+      existing.parentNode.replaceChild(replacement, existing);
+    } else if (!existing) {
+      document.body.appendChild(replacement);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('config-form');
+
+    // Set initial default values
+    form.domain.value = 'prefilled.com';
+    form.currency.value = 'USD';
+    form.theme.value = 'system-default';
+
+    // Wire event handlers
+    form.addEventListener('submit', applyConfig);
+
+    document.getElementById('cfg-reset').addEventListener('click', function () {
+      form.reset();
+      form.domain.value = 'reset.com';
+      form.currency.value = 'USD';
+      form.theme.value = 'system-default';
+      document.getElementById('cfg-customer-error').classList.add('hidden');
+    });
+  });
+})();
+
+
+(function () {
+  const domainInput = document.getElementById('cfg-domain');
+  const resultBox = document.getElementById('domain-result');
+  const API_URL = "http://localhost:3000"; // your server
+
+  let debounceTimer = null;
+
+  domainInput.addEventListener('input', (e) => {
+    const domain = e.target.value.trim();
+
+    clearTimeout(debounceTimer);
+
+    // Wait 500ms after user stops typing
+    debounceTimer = setTimeout(() => {
+      if (domain.length > 3 && domain.includes(".")) {
+        fetchDomainInfo(domain);
+      } else {
+        resultBox.textContent = '';
+      }
+    }, 500);
+  });
+
+  async function fetchDomainInfo(domain) {
+    resultBox.textContent = "Checking domain...";
+    try {
+      const res = await fetch(`${API_URL}/domain-price?domain=${encodeURIComponent(domain)}`);
+      const data = await res.json();
+
+      if (!res.ok) {
+        resultBox.innerHTML = `<span class="text-red-600">Error: ${data.error}</span>`;
+        return;
+      }
+
+      resultBox.innerHTML = `
+        <div><strong>Domain:</strong> ${data.domain}</div>
+        <div><strong>Available:</strong> ${data.available ? "✔ Yes" : "❌ No"}</div>
+        <div><strong>Price:</strong> $${data.registrationPrice}</div>
+      `;
+    } catch (err) {
+      resultBox.innerHTML = `<span class="text-red-600">Server error: ${err.message}</span>`;
+    }
+  }
+})();
+
+
+</script>
+
+<style>
+  #domain-result div {
+    margin-bottom: 2px;
+  }
+</style>
+
+
+  <!-- <script defer>
       (function () {
         function currentThemeFromSystem() {
           return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
@@ -141,6 +295,8 @@
           if (customer.name) replacement.setAttribute('name', customer.name)
           if (customer.email) replacement.setAttribute('email', customer.email)
           if (customer.phone) replacement.setAttribute('phone', customer.phone)
+
+
           // Apply theme via config attribute; component controls theme internally
           replacement.setAttribute('theme', themeSel)
 
@@ -170,7 +326,12 @@
           })
         })
       })()
-  </script>
+  </script> -->
+
+   <script src="https://js.stripe.com/v3/"></script>
+  <script type="module" src="./src/payment-form.js"></script>
+<script src="https://www.google.com/recaptcha/api.js?render=6LcTcfQrAAAAAPekm91Cw-1Uvyt0P9IVihHkofaN"></script>
+
 </body>
 
 </html>
