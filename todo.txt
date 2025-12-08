@@ -1,16 +1,25 @@
-TODO:
+# Project TODO Status
 
-- integrate recaptcha v3
-- integrate stripe-js
-- (optional) dummy backend for testing.
-- add a review step. Necessary for discounts, skipped user info, separating validations+security for creating-payment from submissions
-- email address validation in review step.
-- integrate domainprices, to parse domain and get actual prices
-- Luhn validator for credit card numbers.
-- Update on attribute change (explore complexity trade off first)
-- add UI tests
-- separate out styles, implement alternates (e.g. accordion flow), support overrides.
-- themes support, (explore complexity trade-off first, simple and unintrusive to business logic).
-- post-purchase flow (phone number validation (as auth backup), name-servers, static site integration, hosting + email)
+## ✔ Completed
+- integrate recaptcha v3  
+- integrate stripe-js  
+- add a review step  
+- integrate domainprices (API Ninja for domain data)  
+- dynamic order summary recalculation (tax, fees, discount logic)  
+- simulate post-purchase flow  
+- Stripe card element injected in Light DOM  
+- availability check + domain price fetch  
+- auto-positioning of Stripe card input  
+- dummy backend (`server.js` created)  
+- integrated nodemon for local auto-restart  
+- initial Luhn-like validation handled via Stripe (Stripe Elements handles card validation)  
 
-
+## ❌ Not Done Yet
+- email address validation in review step  
+- full Luhn validator (optional — Stripe covers it but custom version optional)  
+- update component on attribute change (re-render on DOM attribute updates)  
+- add UI tests (Cypress/Jest)  
+- separate out styles into standalone files  
+- add alternate UI layouts (accordion / multi-step variations)  
+- implement full theme support (light/dark/theme override API)  
+- full post-purchase flow (nameservers, hosting setup, custom email provisioning)  
