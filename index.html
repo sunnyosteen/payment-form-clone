@@ -35,7 +35,7 @@
 
 <body class="font-sans bg-gray-50 text-gray-900 min-h-screen flex flex-col">
   <!-- Navigation Bar - Professional Design -->
-  <nav class="bg-white shadow-lg sticky top-0 z-50 border-b border-gray-100">
+  <nav class="bg-white shadow-lg sticky top-0 z-50 border-b border-gray-100 relative">
     <div class="container mx-auto px-4 lg:px-6">
       <div class="flex justify-between items-center h-20">
         <!-- Logo/Brand with better spacing -->
@@ -149,13 +149,13 @@
         </div>
       </div>
 
-      <!-- Mobile Menu (Hidden by default) with better spacing -->
-      <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 shadow-inner">
-        <div class="py-4 px-4 space-y-2">
+      <!-- Mobile Menu (Hidden by default) - Positioned as overlay -->
+      <div id="mobile-menu"
+        class="lg:hidden hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-sm shadow-xl border-b border-gray-200 z-40">
+        <div class="py-4 px-4 space-y-2 max-h-[80vh] overflow-y-auto">
           <a href="#" class="flex items-center space-x-3 p-2 rounded-xl hover:bg-blue-50 text-gray-700 transition-all">
-            <!-- Reduced space-x-4 to space-x-3, p-3 to p-2 -->
-            <i class="fas fa-home text-blue-600 text-base w-5 text-center"></i> <!-- Reduced text-lg to text-base -->
-            <span class="font-medium">Home</span> <!-- Changed from font-semibold -->
+            <i class="fas fa-home text-blue-600 text-base w-5 text-center"></i>
+            <span class="font-medium">Home</span>
           </a>
 
           <a href="#" class="flex items-center space-x-3 p-2 rounded-xl hover:bg-blue-50 text-gray-700 transition-all">
@@ -178,7 +178,6 @@
             <span class="font-medium">Account</span>
           </a>
 
-          <!-- Reduced mobile button -->
           <button
             class="w-full flex items-center justify-center space-x-2 p-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-sm mt-2 text-sm">
             <i class="fas fa-plus text-white"></i>
@@ -186,14 +185,13 @@
           </button>
 
           <div class="pt-3 border-t border-gray-200">
-            <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-xl"> <!-- Reduced space-x-4 to space-x-3 -->
+            <div class="flex items-center space-x-3 p-2 bg-gray-50/80 rounded-xl">
               <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                <!-- Reduced from w-10 h-10 -->
                 <i class="fas fa-user text-blue-600 text-sm"></i>
               </div>
               <div>
-                <p class="font-medium text-gray-900 text-sm">John Doe</p> <!-- Reduced font size -->
-                <p class="text-xs text-gray-500">Account Settings</p> <!-- Reduced font size -->
+                <p class="font-medium text-gray-900 text-sm">John Doe</p>
+                <p class="text-xs text-gray-500">Account Settings</p>
               </div>
             </div>
           </div>
@@ -255,6 +253,86 @@
       #payment-form-preview.show {
         max-height: 2000px;
         margin-top: 2rem;
+      }
+
+      /* Mobile menu overlay styling */
+      #mobile-menu {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        transform: translateY(-10px);
+        opacity: 0;
+      }
+
+      #mobile-menu:not(.hidden) {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* Ensure main content doesn't move */
+      main {
+        transition: none !important;
+      }
+
+      /* Smooth backdrop blur for iOS */
+      @supports (backdrop-filter: blur(10px)) {
+        #mobile-menu {
+          background: rgba(255, 255, 255, 0.98);
+          backdrop-filter: blur(10px);
+        }
+      }
+
+      /* Optional: Add a subtle shadow under the mobile menu */
+      #mobile-menu {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      #domain-result div {
+        margin-bottom: 2px;
+      }
+
+      /* Smooth transitions */
+      * {
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+
+      /* Responsive design improvements */
+      @media (max-width: 640px) {
+        .container {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        h1 {
+          font-size: 1.875rem !important;
+          line-height: 2.25rem !important;
+        }
+
+        h2 {
+          font-size: 1.5rem !important;
+          line-height: 2rem !important;
+        }
+      }
+
+      /* Better spacing for mobile */
+      @media (max-width: 768px) {
+        main {
+          padding-top: 1.5rem;
+          padding-bottom: 1.5rem;
+        }
+
+        #payment-form-preview {
+          margin-top: 1.5rem;
+        }
+      }
+
+      /* Professional animations */
+      .payment-form-enter {
+        animation: slideIn 0.4s ease-out;
+      }
+
+      /* Card-like appearance for payment form */
+      #payment-form-preview .bg-white {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e5e7eb;
       }
     </style>
 
@@ -328,21 +406,6 @@
           </p>
         </div>
 
-        <!-- <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-200">
-          <div class="text-sm text-gray-500">
-            <i class="fas fa-info-circle mr-2"></i>Configure the form and click "Apply Configuration" to preview
-          </div>
-          <div class="flex items-center gap-3">
-            <button type="button" id="cfg-reset"
-              class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-gray-50 px-5 py-2.5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-400 transition">
-              <i class="fas fa-redo"></i> Reset
-            </button>
-            <button type="submit"
-              class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-              <i class="fas fa-play-circle"></i> Apply Configuration
-            </button>
-          </div>
-        </div> -->
         <!-- More compact version -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-200">
           <!-- Info text - more compact -->
@@ -659,70 +722,6 @@
       }
     })();
   </script>
-
-  <style>
-    #domain-result div {
-      margin-bottom: 2px;
-    }
-
-    /* Smooth transitions */
-    * {
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    /* Responsive design improvements */
-    @media (max-width: 640px) {
-      .container {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-
-      h1 {
-        font-size: 1.875rem !important;
-        line-height: 2.25rem !important;
-      }
-
-      h2 {
-        font-size: 1.5rem !important;
-        line-height: 2rem !important;
-      }
-    }
-
-    /* Better spacing for mobile */
-    @media (max-width: 768px) {
-      main {
-        padding-top: 1.5rem;
-        padding-bottom: 1.5rem;
-      }
-
-      #payment-form-preview {
-        margin-top: 1.5rem;
-      }
-    }
-
-    /* Professional animations */
-    .payment-form-enter {
-      animation: slideIn 0.4s ease-out;
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Card-like appearance for payment form */
-    #payment-form-preview .bg-white {
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-      border: 1px solid #e5e7eb;
-    }
-  </style>
 
   <script src="https://js.stripe.com/v3/"></script>
   <script type="module" src="./src/payment-form.js"></script>
