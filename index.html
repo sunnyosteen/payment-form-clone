@@ -25,312 +25,708 @@
     }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-
-
-
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      padding: 1rem;
-    }
+<body class="font-sans bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <!-- Navigation Bar - Professional Design -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50 border-b border-gray-100">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo/Brand with better spacing -->
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-md">
+            <i class="fas fa-globe text-white text-lg"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl font-bold text-gray-900 tracking-tight">DomainPay</span>
+            <span class="text-xs text-gray-500 font-medium">Secure Domain Services</span>
+          </div>
+        </div>
 
-    payment-form {
-      width: 100%;
-      max-width: 700px;
-    }
-  </style>
+        <!-- Navigation Links with CLOSER spacing -->
+        <div class="hidden lg:flex items-center space-x-6 ml-4"> <!-- Reduced from space-x-10 to space-x-6 -->
+          <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 group relative">
+            <div class="flex items-center space-x-2 px-2 py-1 rounded-lg hover:bg-blue-50">
+              <!-- Reduced from space-x-3 -->
+              <i
+                class="fas fa-shopping-cart text-gray-500 group-hover:text-blue-600 text-base transition-colors w-5 text-center"></i>
+              <!-- Reduced size -->
+              <span class="font-medium">Domains</span> <!-- Changed from font-semibold -->
+            </div>
+            <div
+              class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200">
+            </div>
+          </a>
 
-  <!-- Configuration form -->
-  <div
-    class="w-full max-w-2xl mb-6 bg-white/60 dark:bg-white/10 backdrop-blur rounded-lg border border-gray-200/80 dark:border-white/10 p-5 shadow-sm">
-    <h2 class="text-xl font-semibold mb-4">Configure Payment Form</h2>
-    <form id="config-form" class="space-y-4">
-      <!-- <div>
-        <label for="cfg-domain" class="block text-sm font-medium mb-1">Domain Name</label>
-        <input id="cfg-domain" name="domain" type="text" placeholder=""
-          class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div> -->
+          <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 group relative">
+            <div class="flex items-center space-x-2 px-2 py-1 rounded-lg hover:bg-blue-50">
+              <i
+                class="fas fa-credit-card text-gray-500 group-hover:text-blue-600 text-base transition-colors w-5 text-center"></i>
+              <span class="font-medium">Payment</span>
+            </div>
+            <div
+              class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200">
+            </div>
+          </a>
 
-      <div>
-  <label for="cfg-domain" class="block text-sm font-medium mb-1">Domain Name</label>
-  <input id="cfg-domain" name="domain" type="text" placeholder=""
-    class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-  <div id="domain-result" class="mt-2 text-sm text-gray-700"></div>
-</div>
+          <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 group relative">
+            <div class="flex items-center space-x-2 px-2 py-1 rounded-lg hover:bg-blue-50">
+              <i
+                class="fas fa-question-circle text-gray-500 group-hover:text-blue-600 text-base transition-colors w-5 text-center"></i>
+              <span class="font-medium">Support</span>
+            </div>
+            <div
+              class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200">
+            </div>
+          </a>
 
+          <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition-all duration-200 group relative">
+            <div class="flex items-center space-x-2 px-2 py-1 rounded-lg hover:bg-blue-50">
+              <i
+                class="fas fa-user text-gray-500 group-hover:text-blue-600 text-base transition-colors w-5 text-center"></i>
+              <span class="font-medium">Account</span>
+            </div>
+            <div
+              class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200">
+            </div>
+          </a>
+        </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- User Actions with better spacing -->
+        <div class="flex items-center space-x-4"> <!-- Reduced from space-x-6 -->
+          <!-- REDUCED New Domain button -->
+          <button
+            class="hidden lg:flex items-center space-x-2 px-3 py-1.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-sm text-sm font-medium">
+            <i class="fas fa-plus"></i>
+            <span>New Domain</span>
+          </button>
+
+          <!-- Mobile menu button -->
+          <div class="lg:hidden">
+            <button id="mobile-menu-button"
+              class="text-gray-700 hover:text-blue-600 p-3 rounded-xl hover:bg-gray-100 transition-all">
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+
+          <!-- User Profile -->
+          <div class="hidden lg:block relative group">
+            <button
+              class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center hover:from-gray-200 hover:to-gray-300 transition-all duration-200 shadow-sm border border-gray-300">
+              <i class="fas fa-user text-gray-700"></i> <!-- Removed text-lg -->
+            </button>
+            <!-- User dropdown (optional) -->
+            <div
+              class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
+              <div class="p-4">
+                <div class="flex items-center space-x-3 mb-4 pb-4 border-b border-gray-100">
+                  <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                    <i class="fas fa-user text-blue-600"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-gray-900">John Doe</p>
+                    <p class="text-sm text-gray-500">john@example.com</p>
+                  </div>
+                </div>
+                <a href="#" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 text-gray-700">
+                  <i class="fas fa-cog text-gray-500 w-5"></i>
+                  <span>Settings</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 text-gray-700">
+                  <i class="fas fa-sign-out-alt text-gray-500 w-5"></i>
+                  <span>Sign Out</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu (Hidden by default) with better spacing -->
+      <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 shadow-inner">
+        <div class="py-4 px-4 space-y-2">
+          <a href="#" class="flex items-center space-x-3 p-2 rounded-xl hover:bg-blue-50 text-gray-700 transition-all">
+            <!-- Reduced space-x-4 to space-x-3, p-3 to p-2 -->
+            <i class="fas fa-home text-blue-600 text-base w-5 text-center"></i> <!-- Reduced text-lg to text-base -->
+            <span class="font-medium">Home</span> <!-- Changed from font-semibold -->
+          </a>
+
+          <a href="#" class="flex items-center space-x-3 p-2 rounded-xl hover:bg-blue-50 text-gray-700 transition-all">
+            <i class="fas fa-shopping-cart text-blue-600 text-base w-5 text-center"></i>
+            <span class="font-medium">Domains</span>
+          </a>
+
+          <a href="#" class="flex items-center space-x-3 p-2 rounded-xl hover:bg-blue-50 text-gray-700 transition-all">
+            <i class="fas fa-credit-card text-blue-600 text-base w-5 text-center"></i>
+            <span class="font-medium">Payment</span>
+          </a>
+
+          <a href="#" class="flex items-center space-x-3 p-2 rounded-xl hover:bg-blue-50 text-gray-700 transition-all">
+            <i class="fas fa-question-circle text-blue-600 text-base w-5 text-center"></i>
+            <span class="font-medium">Support</span>
+          </a>
+
+          <a href="#" class="flex items-center space-x-3 p-2 rounded-xl hover:bg-blue-50 text-gray-700 transition-all">
+            <i class="fas fa-user text-blue-600 text-base w-5 text-center"></i>
+            <span class="font-medium">Account</span>
+          </a>
+
+          <!-- Reduced mobile button -->
+          <button
+            class="w-full flex items-center justify-center space-x-2 p-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-sm mt-2 text-sm">
+            <i class="fas fa-plus text-white"></i>
+            <span class="font-medium">New Domain</span>
+          </button>
+
+          <div class="pt-3 border-t border-gray-200">
+            <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-xl"> <!-- Reduced space-x-4 to space-x-3 -->
+              <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                <!-- Reduced from w-10 h-10 -->
+                <i class="fas fa-user text-blue-600 text-sm"></i>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900 text-sm">John Doe</p> <!-- Reduced font size -->
+                <p class="text-xs text-gray-500">Account Settings</p> <!-- Reduced font size -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-8">
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 1rem;
+      }
+
+      payment-form {
+        width: 100%;
+        max-width: 700px;
+      }
+
+      /* Hide payment form initially */
+      payment-form.hidden {
+        display: none;
+      }
+
+      /* Show payment form when not hidden */
+      payment-form:not(.hidden) {
+        display: block;
+        animation: slideIn 0.4s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Payment form container */
+      #payment-form-preview {
+        transition: all 0.3s ease;
+        max-height: 0;
+        overflow: hidden;
+      }
+
+      #payment-form-preview.show {
+        max-height: 2000px;
+        margin-top: 2rem;
+      }
+    </style>
+
+    <!-- Page Header -->
+    <div class="text-center mb-10">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">Domain Registration & Payment</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto">Configure and test the payment form for your domain registration. Enter
+        your domain details, customize the settings, and preview the payment process.</p>
+    </div>
+
+    <!-- Configuration form -->
+    <div class="w-full max-w-2xl mx-auto mb-8 bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <!-- Centered header with icon on top -->
+      <div class="flex flex-col items-center justify-center text-center mb-8">
+        <!-- Icon container -->
+        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4 shadow-sm">
+          <i class="fas fa-cog text-blue-600 text-xl"></i>
+        </div>
+
+        <!-- Text -->
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">Configure Payment Form</h2>
+        <p class="text-gray-600 text-sm sm:text-base max-w-md">Customize your payment form settings below</p>
+      </div>
+
+      <form id="config-form" class="space-y-6">
         <div>
-          <label for="cfg-currency" class="block text-sm font-medium mb-1">Currency</label>
-          <select id="cfg-currency" name="currency"
-            class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="USD">US Dollar (USD)</option>
-            <option value="EUR">Euro (EUR)</option>
-            <option value="NGN">Naira (NGN)</option>
-          </select>
+          <label for="cfg-domain" class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="fas fa-globe mr-2"></i>Domain Name
+          </label>
+          <input id="cfg-domain" name="domain" type="text" placeholder="example.com"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+          <div id="domain-result" class="mt-3 p-3 bg-blue-50 rounded-lg text-gray-700"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="cfg-currency" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-money-bill-wave mr-2"></i>Currency
+            </label>
+            <select id="cfg-currency" name="currency"
+              class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+              <option value="USD">US Dollar (USD)</option>
+              <option value="EUR">Euro (EUR)</option>
+              <option value="NGN">Naira (NGN)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cfg-theme" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-palette mr-2"></i>Theme
+            </label>
+            <select id="cfg-theme" name="theme"
+              class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+              <option value="system-default" selected>System default (default)</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
         </div>
 
         <div>
-          <label for="cfg-theme" class="block text-sm font-medium mb-1">Theme</label>
-          <select id="cfg-theme" name="theme"
-            class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="system-default" selected>System default (default)</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
+          <label for="cfg-customer" class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="fas fa-user mr-2"></i>Customer Info (JSON)
+          </label>
+          <textarea id="cfg-customer" name="customer" rows="4"
+            placeholder='{"name":"John Doe","email":"john@example.com","phone":"+1 555 123 4567"}'
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition font-mono text-sm"></textarea>
+          <p id="cfg-customer-error" class="hidden mt-2 text-sm text-red-600">
+            <i class="fas fa-exclamation-circle mr-1"></i>Invalid JSON. Please provide a valid object with name, email,
+            phone.
+          </p>
+        </div>
+
+        <!-- <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-200">
+          <div class="text-sm text-gray-500">
+            <i class="fas fa-info-circle mr-2"></i>Configure the form and click "Apply Configuration" to preview
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" id="cfg-reset"
+              class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-gray-50 px-5 py-2.5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-400 transition">
+              <i class="fas fa-redo"></i> Reset
+            </button>
+            <button type="submit"
+              class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+              <i class="fas fa-play-circle"></i> Apply Configuration
+            </button>
+          </div>
+        </div> -->
+        <!-- More compact version -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-200">
+          <!-- Info text - more compact -->
+          <div class="text-xs text-gray-500 mb-2 sm:mb-0">
+            <div class="flex items-center">
+              <i class="fas fa-info-circle mr-1.5 text-xs"></i>
+              <span class="font-medium">Configure & click "Apply" to preview</span>
+            </div>
+          </div>
+
+          <!-- Buttons - more compact -->
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button type="button" id="cfg-reset"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-400 transition text-sm w-full sm:w-auto justify-center">
+              <i class="fas fa-redo text-xs"></i>
+              <span>Reset</span>
+            </button>
+            <button type="submit"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-sm w-full sm:w-auto justify-center">
+              <i class="fas fa-play-circle text-xs"></i>
+              <span>Apply</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Payment Form Preview Section -->
+    <div id="payment-form-preview" class="w-full max-w-2xl mx-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-semibold text-gray-800">
+          <i class="fas fa-credit-card mr-2"></i>Payment Form Preview
+        </h3>
+        <span id="form-status" class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+          <i class="fas fa-eye-slash mr-1"></i> Hidden
+        </span>
+      </div>
+
+      <div class="bg-white rounded-xl border border-gray-200 shadow-lg overflow-hidden">
+        <div id="payment-form-container">
+          <!-- Payment form will be inserted here -->
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white mt-12">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Company Info -->
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+              <i class="fas fa-globe text-white"></i>
+            </div>
+            <span class="text-xl font-bold">DomainPay</span>
+          </div>
+          <p class="text-gray-400">Secure domain registration and management platform with integrated payment solutions.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Domain Search</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Features</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Contact</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+              <span class="text-gray-400">123 Tech Street, Silicon Valley, CA 94000</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone mr-3 text-blue-400"></i>
+              <span class="text-gray-400">+1 (555) 123-4567</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3 text-blue-400"></i>
+              <span class="text-gray-400">support@domainpay.com</span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <div>
-        <label for="cfg-customer" class="block text-sm font-medium mb-1">Customer Info (JSON)</label>
-        <textarea id="cfg-customer" name="customer" rows="4"
-          placeholder='{"name":"John Doe","email":"john@example.com","phone":"+1 555 123 4567"}'
-          class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-        <p id="cfg-customer-error" class="hidden mt-1 text-sm text-red-600">Invalid JSON. Please provide a valid object
-          with name, email, phone.</p>
+      <!-- Bottom -->
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2024 DomainPay. All rights reserved.</p>
+        <p class="mt-2 text-sm">
+          <i class="fas fa-shield-alt mr-2"></i>Secure payment processing powered by Stripe
+        </p>
       </div>
+    </div>
+  </footer>
 
-      <div class="flex items-center gap-3">
-        <button type="submit"
-          class="inline-flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          Apply Configuration
-        </button>
-        <button type="button" id="cfg-reset"
-          class="inline-flex items-center gap-2 rounded-md bg-gray-100 px-4 py-2 text-gray-900 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-400">
-          Reset
-        </button>
-      </div>
-    </form>
-  </div>
-  <!-- <payment-form></payment-form> -->
-<payment-form
-  api="http://localhost:3000"
-  domain="prefilled.com"
-  currency="USD">
-</payment-form>
 
   <script type="module" src="./dist/main.js"></script>
   <script defer>
-(function () {
-  function currentThemeFromSystem() {
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-  }
-
-  function applyConfig(e) {
-    e && e.preventDefault();
-
-    const form = document.getElementById('config-form');
-    const domain = (form.domain.value || '').trim() || "test.io";
-    const currency = (form.currency.value || 'USD').toUpperCase();
-    const themeSel = form.theme.value || 'system-default';
-
-    // Parse customer JSON
-    let customer = {};
-    const err = document.getElementById('cfg-customer-error');
-    err.classList.add('hidden');
-
-    const customerRaw = form.customer.value.trim();
-    if (customerRaw) {
-      try {
-        const parsed = JSON.parse(customerRaw);
-        if (parsed && typeof parsed === 'object') {
-          customer = parsed;
-        }
-      } catch (ex) {
-        err.classList.remove('hidden');
-        return;
-      }
-    }
-
-    // Create a brand-new payment-form instance
-    const existing = document.querySelector('payment-form');
-    const replacement = document.createElement('payment-form');
-
-    // 🔥 IMPORTANT: Always include the API URL
-    replacement.setAttribute('api', 'http://localhost:3000');
-
-    // Required attributes
-    replacement.setAttribute('domain', domain);
-    replacement.setAttribute('currency', currency);
-
-    // Optional customer attributes
-    if (customer.name) replacement.setAttribute('name', customer.name);
-    if (customer.email) replacement.setAttribute('email', customer.email);
-    if (customer.phone) replacement.setAttribute('phone', customer.phone);
-
-    // Theme attribute
-    replacement.setAttribute('theme', themeSel);
-
-    // Swap old with new so the component reinitializes
-    if (existing && existing.parentNode) {
-      existing.parentNode.replaceChild(replacement, existing);
-    } else if (!existing) {
-      document.body.appendChild(replacement);
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('config-form');
-
-    // Set initial default values
-    form.domain.value = 'prefilled.com';
-    form.currency.value = 'USD';
-    form.theme.value = 'system-default';
-
-    // Wire event handlers
-    form.addEventListener('submit', applyConfig);
-
-    document.getElementById('cfg-reset').addEventListener('click', function () {
-      form.reset();
-      form.domain.value = 'reset.com';
-      form.currency.value = 'USD';
-      form.theme.value = 'system-default';
-      document.getElementById('cfg-customer-error').classList.add('hidden');
-    });
-  });
-})();
-
-
-(function () {
-  const domainInput = document.getElementById('cfg-domain');
-  const resultBox = document.getElementById('domain-result');
-  const API_URL = "http://localhost:3000"; // your server
-
-  let debounceTimer = null;
-
-  domainInput.addEventListener('input', (e) => {
-    const domain = e.target.value.trim();
-
-    clearTimeout(debounceTimer);
-
-    // Wait 500ms after user stops typing
-    debounceTimer = setTimeout(() => {
-      if (domain.length > 3 && domain.includes(".")) {
-        fetchDomainInfo(domain);
-      } else {
-        resultBox.textContent = '';
-      }
-    }, 500);
-  });
-
-  async function fetchDomainInfo(domain) {
-    resultBox.textContent = "Checking domain...";
-    try {
-      const res = await fetch(`${API_URL}/domain-price?domain=${encodeURIComponent(domain)}`);
-      const data = await res.json();
-
-      if (!res.ok) {
-        resultBox.innerHTML = `<span class="text-red-600">Error: ${data.error}</span>`;
-        return;
-      }
-
-      resultBox.innerHTML = `
-        <div><strong>Domain:</strong> ${data.domain}</div>
-        <div><strong>Available:</strong> ${data.available ? "✔ Yes" : "❌ No"}</div>
-        <div><strong>Price:</strong> $${data.registrationPrice}</div>
-      `;
-    } catch (err) {
-      resultBox.innerHTML = `<span class="text-red-600">Server error: ${err.message}</span>`;
-    }
-  }
-})();
-
-
-</script>
-
-<style>
-  #domain-result div {
-    margin-bottom: 2px;
-  }
-</style>
-
-
-  <!-- <script defer>
       (function () {
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+          mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+              icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+              icon.classList.replace('fa-times', 'fa-bars');
+            }
+          });
+        }
+
         function currentThemeFromSystem() {
-          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
         }
 
         function applyConfig(e) {
-          e && e.preventDefault()
-          const form = document.getElementById('config-form')
-          const domain = (form.domain.value || '').trim() || "test.io"
-          const currency = (form.currency.value || 'USD').toUpperCase()
-          const themeSel = form.theme.value || 'system-default'
+          e && e.preventDefault();
+
+          const form = document.getElementById('config-form');
+          const domain = (form.domain.value || '').trim() || "test.io";
+          const currency = (form.currency.value || 'USD').toUpperCase();
+          const themeSel = form.theme.value || 'system-default';
 
           // Parse customer JSON
-          let customer = {}
-          const err = document.getElementById('cfg-customer-error')
-          err.classList.add('hidden')
-          const customerRaw = form.customer.value.trim()
+          let customer = {};
+          const err = document.getElementById('cfg-customer-error');
+          err.classList.add('hidden');
+
+          const customerRaw = form.customer.value.trim();
           if (customerRaw) {
             try {
-              const parsed = JSON.parse(customerRaw)
+              const parsed = JSON.parse(customerRaw);
               if (parsed && typeof parsed === 'object') {
-                customer = parsed
+                customer = parsed;
               }
             } catch (ex) {
-              err.classList.remove('hidden')
-              return
+              err.classList.remove('hidden');
+              return;
             }
           }
 
-          // Build a new payment-form element with attributes
-          const existing = document.querySelector('payment-form')
-          const replacement = document.createElement('payment-form')
-          replacement.setAttribute('domain', domain)
-          replacement.setAttribute('currency', currency)
-          if (customer.name) replacement.setAttribute('name', customer.name)
-          if (customer.email) replacement.setAttribute('email', customer.email)
-          if (customer.phone) replacement.setAttribute('phone', customer.phone)
+          // Get the payment form preview section
+          const paymentFormPreview = document.getElementById('payment-form-preview');
+          const formStatus = document.getElementById('form-status');
+          const paymentFormContainer = document.getElementById('payment-form-container');
 
-
-          // Apply theme via config attribute; component controls theme internally
-          replacement.setAttribute('theme', themeSel)
-
-          // Replace the node so it initializes with new options
-          if (existing && existing.parentNode) {
-            existing.parentNode.replaceChild(replacement, existing)
-          } else if (!existing) {
-            document.body.appendChild(replacement)
+          // Show the payment form preview section with animation
+          if (paymentFormPreview) {
+            paymentFormPreview.classList.add('show');
           }
+
+          if (formStatus) {
+            formStatus.innerHTML = '';
+
+          }
+
+          // Clear previous payment form if exists
+          if (paymentFormContainer) {
+            paymentFormContainer.innerHTML = '';
+          }
+
+          // Create a brand-new payment-form instance
+          const replacement = document.createElement('payment-form');
+
+          // 🔥 IMPORTANT: Always include the API URL
+          replacement.setAttribute('api', 'http://localhost:3000');
+
+          // Required attributes
+          replacement.setAttribute('domain', domain);
+          replacement.setAttribute('currency', currency);
+
+          // Optional customer attributes
+          if (customer.name) replacement.setAttribute('name', customer.name);
+          if (customer.email) replacement.setAttribute('email', customer.email);
+          if (customer.phone) replacement.setAttribute('phone', customer.phone);
+
+          // Theme attribute
+          replacement.setAttribute('theme', themeSel);
+
+          // Remove hidden class
+          replacement.classList.remove('hidden');
+
+          // Append to container
+          if (paymentFormContainer) {
+            paymentFormContainer.appendChild(replacement);
+          }
+
+          // Scroll to the payment form
+          setTimeout(() => {
+            paymentFormPreview?.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+              inline: 'nearest'
+            });
+          }, 100);
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-          // Prefill form defaults
-          const form = document.getElementById('config-form')
-          form.domain.value = 'prefilled.com'
-          form.currency.value = 'USD'
-          form.theme.value = 'system-default'
+          const form = document.getElementById('config-form');
 
-          // Wire actions
-          form.addEventListener('submit', applyConfig)
+          // Set initial default values
+          form.domain.value = 'prefilled.com';
+          form.currency.value = 'USD';
+          form.theme.value = 'system-default';
+
+          // Wire event handlers
+          form.addEventListener('submit', applyConfig);
+
           document.getElementById('cfg-reset').addEventListener('click', function () {
-            form.reset()
-            form.domain.value = 'reset.com'
-            form.currency.value = 'USD'
-            form.theme.value = 'system-default'
-            document.getElementById('cfg-customer-error').classList.add('hidden')
-          })
-        })
-      })()
-  </script> -->
+            form.reset();
+            form.domain.value = 'reset.com';
+            form.currency.value = 'USD';
+            form.theme.value = 'system-default';
+            document.getElementById('cfg-customer-error').classList.add('hidden');
 
-   <script src="https://js.stripe.com/v3/"></script>
+            // Hide the payment form preview section
+            const paymentFormPreview = document.getElementById('payment-form-preview');
+            const formStatus = document.getElementById('form-status');
+            const paymentFormContainer = document.getElementById('payment-form-container');
+
+            if (paymentFormPreview) {
+              paymentFormPreview.classList.remove('show');
+            }
+
+            if (formStatus) {
+              formStatus.innerHTML = '<i class="fas fa-eye-slash mr-1"></i> Hidden';
+              formStatus.className = 'text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full';
+            }
+
+            // Clear the payment form container
+            if (paymentFormContainer) {
+              paymentFormContainer.innerHTML = '';
+            }
+          });
+        });
+      })();
+
+    (function () {
+      const domainInput = document.getElementById('cfg-domain');
+      const resultBox = document.getElementById('domain-result');
+      const API_URL = "http://localhost:3000"; // your server
+
+      let debounceTimer = null;
+
+      domainInput.addEventListener('input', (e) => {
+        const domain = e.target.value.trim();
+
+        clearTimeout(debounceTimer);
+
+        // Wait 500ms after user stops typing
+        debounceTimer = setTimeout(() => {
+          if (domain.length > 3 && domain.includes(".")) {
+            fetchDomainInfo(domain);
+          } else {
+            resultBox.textContent = '';
+            resultBox.className = 'mt-3 p-3 bg-blue-50 rounded-lg text-gray-700';
+          }
+        }, 500);
+      });
+
+      async function fetchDomainInfo(domain) {
+        resultBox.textContent = "Checking domain...";
+        resultBox.className = 'mt-3 p-3 bg-yellow-50 rounded-lg text-gray-700';
+        try {
+          const res = await fetch(`${API_URL}/domain-price?domain=${encodeURIComponent(domain)}`);
+          const data = await res.json();
+
+          if (!res.ok) {
+            resultBox.innerHTML = `<span class="text-red-600"><i class="fas fa-exclamation-triangle mr-2"></i>Error: ${data.error}</span>`;
+            resultBox.className = 'mt-3 p-3 bg-red-50 rounded-lg text-gray-700';
+            return;
+          }
+
+          const availabilityIcon = data.available ?
+            '<i class="fas fa-check-circle text-green-500 mr-2"></i>' :
+            '<i class="fas fa-times-circle text-red-500 mr-2"></i>';
+          const availabilityText = data.available ? "Available" : "Not Available";
+          const availabilityClass = data.available ? "text-green-600" : "text-red-600";
+
+          resultBox.innerHTML = `
+            <div class="flex items-center mb-2">
+              <i class="fas fa-globe text-blue-500 mr-3"></i>
+              <span class="font-semibold">Domain:</span>
+              <span class="ml-2 font-mono">${data.domain}</span>
+            </div>
+            <div class="flex items-center mb-2">
+              ${availabilityIcon}
+              <span class="font-semibold">Status:</span>
+              <span class="ml-2 ${availabilityClass}">${availabilityText}</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-tag text-blue-500 mr-3"></i>
+              <span class="font-semibold">Price:</span>
+              <span class="ml-2 text-lg font-bold text-green-600">$${data.registrationPrice}</span>
+            </div>
+          `;
+          resultBox.className = `mt-3 p-4 ${data.available ? 'bg-green-50' : 'bg-red-50'} rounded-lg text-gray-700`;
+        } catch (err) {
+          resultBox.innerHTML = `<span class="text-red-600"><i class="fas fa-exclamation-triangle mr-2"></i>Server error: ${err.message}</span>`;
+          resultBox.className = 'mt-3 p-3 bg-red-50 rounded-lg text-gray-700';
+        }
+      }
+    })();
+  </script>
+
+  <style>
+    #domain-result div {
+      margin-bottom: 2px;
+    }
+
+    /* Smooth transitions */
+    * {
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Responsive design improvements */
+    @media (max-width: 640px) {
+      .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      h1 {
+        font-size: 1.875rem !important;
+        line-height: 2.25rem !important;
+      }
+
+      h2 {
+        font-size: 1.5rem !important;
+        line-height: 2rem !important;
+      }
+    }
+
+    /* Better spacing for mobile */
+    @media (max-width: 768px) {
+      main {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+
+      #payment-form-preview {
+        margin-top: 1.5rem;
+      }
+    }
+
+    /* Professional animations */
+    .payment-form-enter {
+      animation: slideIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Card-like appearance for payment form */
+    #payment-form-preview .bg-white {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e5e7eb;
+    }
+  </style>
+
+  <script src="https://js.stripe.com/v3/"></script>
   <script type="module" src="./src/payment-form.js"></script>
-<script src="https://www.google.com/recaptcha/api.js?render=6LcTcfQrAAAAAPekm91Cw-1Uvyt0P9IVihHkofaN"></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LcTcfQrAAAAAPekm91Cw-1Uvyt0P9IVihHkofaN"></script>
 
 </body>
 

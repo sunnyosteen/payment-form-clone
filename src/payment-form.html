@@ -1,4 +1,3 @@
-
 <div class="payment-form-container">
   <div class="form-header">
     <h1>Secure checkout</h1>
@@ -13,52 +12,52 @@
 
   <form id="payment-form" class="form-body" novalidate>
     <!-- Step 1: Order Summary -->
-   <!-- Step 1: Order Summary -->
-<div class="form-step active" data-step="1">
-  <div class="summary-section">
-    <h3>Order Summary</h3>
-    <div class="summary-item">
-      <span class="summary-label">Domain</span>
-      <span class="summary-value" id="order-domain">example.ng</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Available</span>
-      <span class="summary-value" id="order-available">Checking...</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Period</span>
-      <span class="summary-value" id="order-period">1 year</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Base Price</span>
-      <span class="summary-value" id="order-base-price">$0.00</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Tax</span>
-      <span class="summary-value" id="order-tax">$0.00</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Fees</span>
-      <span class="summary-value" id="order-fees">$0.00</span>
-    </div>
-    <div class="summary-item total">
-      <span class="summary-label">Total</span>
-      <span class="summary-value" id="order-total">$0.00</span>
-    </div>
-  </div>
+    <!-- Step 1: Order Summary -->
+    <div class="form-step active" data-step="1">
+      <div class="summary-section">
+        <h3>Order Summary</h3>
+        <div class="summary-item">
+          <span class="summary-label">Domain</span>
+          <span class="summary-value" id="order-domain">example.ng</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Available</span>
+          <span class="summary-value" id="order-available">Checking...</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Period</span>
+          <span class="summary-value" id="order-period">1 year</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Base Price</span>
+          <span class="summary-value" id="order-base-price">$0.00</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Tax</span>
+          <span class="summary-value" id="order-tax">$0.00</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Fees</span>
+          <span class="summary-value" id="order-fees">$0.00</span>
+        </div>
+        <div class="summary-item total">
+          <span class="summary-label">Total</span>
+          <span class="summary-value" id="order-total">$0.00</span>
+        </div>
+      </div>
 
-  <div class="form-group">
-    <label for="discount-code">Discount code</label>
-    <input type="text" id="discount-code" name="discountCode" placeholder="DISCOUNT2025" autocomplete="off" />
-    <span class="hint">Discounts are applied at checkout.</span>
-  </div>
+      <div class="form-group">
+        <label for="discount-code">Discount code</label>
+        <input type="text" id="discount-code" name="discountCode" placeholder="DISCOUNT2025" autocomplete="off" />
+        <span class="hint">Discounts are applied at checkout.</span>
+      </div>
 
-  <div class="form-actions">
-    <button type="button" class="btn-primary" id="next-step-1">
-      Continue
-    </button>
-  </div>
-</div>
+      <div class="form-actions">
+        <button type="button" class="btn-primary" id="next-step-1">
+          Continue
+        </button>
+      </div>
+    </div>
     <!-- Step 2: User Information -->
     <div class="form-step" data-step="2">
       <div class="form-group">
@@ -143,13 +142,11 @@
 
     <!-- Step 3: Payment Information -->
     <div class="form-step" data-step="3">
-  <div class="form-group">
-  <label for="card-element">Card Details <span class="required">*</span></label>
+      <div class="form-group">
+        <label for="card-element">Card Details <span class="required">*</span></label>
 
-  <!-- Stripe mount placeholder -->
-  <div
-    id="card-placeholder"
-    style="
+        <!-- Stripe mount placeholder -->
+        <div id="card-placeholder" style="
       position: relative;
       width: 100%;
       min-height: 48px;
@@ -158,11 +155,11 @@
       border-radius: 6px;
       background: #fff;
       box-sizing: border-box;
-    "
-  ></div>
+    "></div>
 
-  <div id="card-errors" role="alert" style="color: #e53e3e; font-size: 0.875rem; margin-top: 4px;"></div>
-</div>
+
+        <div id="card-errors" role="alert" style="color: #e53e3e; font-size: 0.875rem; margin-top: 4px;"></div>
+      </div>
 
 
 
@@ -222,17 +219,17 @@
     </div>
 
     <!-- Review Step (Step 3.5) -->
-<div class="form-step" data-step="3.5">
-  <h3>Review Your Order</h3>
-  <div id="review-summary" class="summary-section">
-    <!-- JS will populate this dynamically -->
-  </div>
+    <div class="form-step" data-step="3.5">
+      <h3>Review Your Order</h3>
+      <div id="review-summary" class="summary-section">
+        <!-- JS will populate this dynamically -->
+      </div>
 
-  <div class="review-actions">
-    <button type="button" class="btn-secondary" id="edit-order">Edit</button>
-    <button type="button" class="btn-primary" id="confirm-order">Confirm & Pay</button>
-  </div>
-</div>
+      <div class="review-actions">
+        <button type="button" class="btn-secondary" id="edit-order">Edit</button>
+        <button type="button" class="btn-primary" id="confirm-order">Confirm & Pay</button>
+      </div>
+    </div>
 
 
     <!-- Step 4: Status / Processing -->
@@ -255,35 +252,34 @@
 
 <style>
   .summary-section {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
-  background-color: #fafafa;
-}
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: #fafafa;
+  }
 
-.summary-item {
-  display: flex;
-  justify-content: space-between;
-  margin: 6px 0;
-}
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+  }
 
-.summary-item.total {
-  font-weight: bold;
-  font-size: 1.1em;
-}
+  .summary-item.total {
+    font-weight: bold;
+    font-size: 1.1em;
+  }
 
-.review-actions {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
+  .review-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
 
-}
-.btn-secondary{
-  margin-right: 2px;
-}
+  }
 
-
+  .btn-secondary {
+    margin-right: 2px;
+  }
 </style>
 
 <!-- CORRECT (use SITE key) -->

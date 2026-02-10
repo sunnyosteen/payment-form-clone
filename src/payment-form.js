@@ -59,6 +59,21 @@ export class PaymentForm {
     return this.root?.querySelector(selector);
   }
 
+  // initTheme() {
+  //   const themeTarget = this.root?.host || document.documentElement;
+  //   const systemDefault =
+  //     typeof window !== 'undefined' &&
+  //       window.matchMedia &&
+  //       window.matchMedia('(prefers-color-scheme: dark)').matches
+  //       ? 'dark'
+  //       : 'light';
+  //   const desired =
+  //     this.config.theme === 'light' || this.config.theme === 'dark'
+  //       ? this.config.theme
+  //       : systemDefault;
+  //   themeTarget.setAttribute('data-theme', desired);
+  // }
+
   initTheme() {
     const themeTarget = this.root?.host || document.documentElement;
     const systemDefault =
@@ -71,7 +86,14 @@ export class PaymentForm {
       this.config.theme === 'light' || this.config.theme === 'dark'
         ? this.config.theme
         : systemDefault;
-    themeTarget.setAttribute('data-theme', desired);
+
+    // Use requestAnimationFrame to ensure DOM/CSS is ready
+    requestAnimationFrame(() => {
+      themeTarget.setAttribute('data-theme', desired);
+
+      // Force a reflow to ensure CSS variables update
+      void themeTarget.offsetHeight;
+    });
   }
 
   initEventListeners() {
